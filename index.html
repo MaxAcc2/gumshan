@@ -212,6 +212,28 @@
   .prod p+p{margin-top:1rem}
   .prod .ai{color:var(--mute2)}
 
+  /* GALLERY */
+  .gallery{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:clamp(3.5rem,8vh,5.5rem)}
+  .gallery .g{display:block;aspect-ratio:2.39/1;overflow:hidden;background:#000;cursor:zoom-in;grid-column:span 2}
+  .gallery .g:nth-child(-n+2){grid-column:span 3}
+  .gallery img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s ease,filter .4s}
+  .gallery .g:hover img{transform:scale(1.03)}
+  @media (max-width:720px){.gallery{grid-template-columns:1fr 1fr}.gallery .g,.gallery .g:nth-child(-n+2){grid-column:span 1}.gallery .g:first-child{grid-column:span 2}}
+  /* CREDITS IMAGE */
+  .credits-img{display:block;max-width:1000px;margin:0 auto;cursor:zoom-in}
+  .credits-img img{width:100%;height:auto}
+  .ai-note{margin:clamp(2.5rem,6vh,4rem) auto 0;text-align:center;font-size:.8rem;letter-spacing:.04em;line-height:1.9;color:var(--mute)}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  /* LIGHTBOX */
+  .lb{position:fixed;inset:0;z-index:100;background:rgba(6,5,4,.96);display:flex;align-items:center;justify-content:center;padding:clamp(1rem,4vw,3rem)}
+  .lb[hidden],.lb button[hidden]{display:none}
+  .lb img{max-width:100%;max-height:100%;object-fit:contain;box-shadow:0 30px 120px rgba(0,0,0,.8)}
+  .lb button{position:absolute;background:none;border:0;color:var(--ink);font:300 2rem/1 var(--sans);padding:1rem;cursor:pointer;opacity:.7}
+  .lb button:hover{opacity:1;color:var(--gold)}
+  .lb .x{top:max(.5rem,env(safe-area-inset-top));right:.5rem}
+  .lb .prev{left:.25rem;top:50%;transform:translateY(-50%)}
+  .lb .next{right:.25rem;top:50%;transform:translateY(-50%)}
+
   /* FOOTER */
   footer{
     border-top:1px solid rgba(201,162,74,.14);
@@ -305,25 +327,12 @@
     <div class="wrap reveal">
       <p class="label">The Story</p>
       <p class="logline">A Chinese immigrant arrives in 1870s California in search of gold to save his ailing daughter, only to face violent racism and expulsion. Through ingenuity and sacrifice, he finds a way to keep his promise.</p>
-      <div class="strip">
-        <figure>
-          <picture>
-            <source srcset="assets/still-1.webp" type="image/webp">
-            <img src="assets/still-1.jpg" alt="A river town at sunset with a paddle steamer at the dock and tall ships on the water." loading="lazy">
-          </picture>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="assets/still-2.webp" type="image/webp">
-            <img src="assets/still-2.jpg" alt="A young girl with braided hair looks up at her father." loading="lazy">
-          </picture>
-        </figure>
-        <figure>
-          <picture>
-            <source srcset="assets/still-3.webp" type="image/webp">
-            <img src="assets/still-3.jpg" alt="A man's face in cold grey light, looking upward." loading="lazy">
-          </picture>
-        </figure>
+      <div class="gallery">
+        <a class="g" href="assets/gallery-2.jpg"><img src="assets/gallery-2-sm.jpg" alt="A river town at sunset with a paddle steamer at the dock and a tall ship on the water." loading="lazy"></a>
+        <a class="g" href="assets/gallery-3.jpg"><img src="assets/gallery-3-sm.jpg" alt="Two men in work clothes stand among oaks in late afternoon light." loading="lazy"></a>
+        <a class="g" href="assets/gallery-4.jpg"><img src="assets/gallery-4-sm.jpg" alt="A young girl with braided hair looks up at her father." loading="lazy"></a>
+        <a class="g" href="assets/gallery-5.jpg"><img src="assets/gallery-5-sm.jpg" alt="A man and a young woman dance hand in hand under paper lanterns." loading="lazy"></a>
+        <a class="g" href="assets/gallery-6.jpg"><img src="assets/gallery-6-sm.jpg" alt="A man's face in cold grey light, looking upward." loading="lazy"></a>
       </div>
     </div>
   </section>
@@ -331,18 +340,12 @@
   <section class="credits" id="credits">
     <div class="wrap reveal">
       <p class="label">Credits</p>
-      <div class="credit-list">
-        <div class="credit"><p class="role">Directed by</p><p class="names">Max Acchione</p></div>
-        <div class="credit"><p class="role">Written by</p><p class="names">Cheryl Tsai Perez</p></div>
-        <div class="credit"><p class="role">Produced by</p><p class="names">Max Acchione<br>Ryan Mahar<br>Matt Handy<br>Reham Gharib</p></div>
-        <div class="credit"><p class="role">Executive Producers</p><p class="names">Mohannad Malas<br>Errol Arkilic</p></div>
-        <div class="credit"><p class="role">Associate Producer</p><p class="names">Sami Alsabawi</p></div>
-        <div class="credit"><p class="role">Music by</p><p class="names">Alvin Donato</p></div>
+      <a class="credits-img" href="assets/credits.jpg"><img src="assets/credits.jpg" alt="UC Irvine Beall Applied Innovation presents, in association with Malas Entertainment, a Story and Light production, Gum Shan. Music by Alvin Donato. Colorist Sarina McCavana. Sound design Scott Marshall. Executive producers Mohannad Malas, Errol Arkilic. Produced by Max Acchione, Ryan Mahar, Matt Handy, Reham Gharib. Written by Cheryl Tsai Perez. Directed by Max Acchione." loading="lazy"></a>
+      <div class="sr-only">
+        <p>UC Irvine Beall Applied Innovation presents, in association with Malas Entertainment, a Story and Light production, Gum Shan.</p>
+        <p>Directed by Max Acchione. Written by Cheryl Tsai Perez. Produced by Max Acchione, Ryan Mahar, Matt Handy, Reham Gharib. Executive Producers Mohannad Malas, Errol Arkilic. Music by Alvin Donato. Colorist Sarina McCavana. Sound Design Scott Marshall.</p>
       </div>
-      <div class="prod">
-        <p>UC Irvine Beall Applied Innovation presents, in association with Malas Entertainment and Open Screenplay, a Story and Light production.</p>
-        <p class="ai">Made with generative AI under continuous human direction. Human-written script, human edit, hand-composed score.</p>
-      </div>
+      <p class="ai-note">Made with generative AI under human direction. Human script, human edit, human score.</p>
     </div>
   </section>
 
@@ -401,6 +404,28 @@
     var a=document.getElementById('mail');if(!a)return;
     var addr=a.getAttribute('data-u')+'@'+a.getAttribute('data-d');
     a.textContent=addr;a.href='mailto:'+addr;
+  })();
+
+  // Lightbox for gallery stills and the credits image.
+  (function(){
+    var links=[].slice.call(document.querySelectorAll('.gallery .g, .credits-img'));
+    if(!links.length)return;
+    var lb=document.createElement('div');lb.className='lb';lb.hidden=true;lb.setAttribute('role','dialog');lb.setAttribute('aria-modal','true');
+    lb.innerHTML='<img alt=""><button class="x" aria-label="Close">&times;</button><button class="prev" aria-label="Previous">&#8249;</button><button class="next" aria-label="Next">&#8250;</button>';
+    document.body.appendChild(lb);
+    var img=lb.querySelector('img'),i=0,set=[];
+    function show(k){i=(k+set.length)%set.length;img.src=set[i].href;img.alt=set[i].querySelector('img').alt;
+      var many=set.length>1;lb.querySelector('.prev').hidden=!many;lb.querySelector('.next').hidden=!many;}
+    function open(a){set=a.classList.contains('g')?links.filter(function(l){return l.classList.contains('g')}):[a];
+      show(set.indexOf(a));lb.hidden=false;document.body.style.overflow='hidden';}
+    function close(){lb.hidden=true;img.src='';document.body.style.overflow='';}
+    links.forEach(function(a){a.addEventListener('click',function(e){e.preventDefault();open(a);});});
+    lb.querySelector('.x').addEventListener('click',close);
+    lb.querySelector('.prev').addEventListener('click',function(e){e.stopPropagation();show(i-1);});
+    lb.querySelector('.next').addEventListener('click',function(e){e.stopPropagation();show(i+1);});
+    lb.addEventListener('click',function(e){if(e.target===lb||e.target===img)close();});
+    document.addEventListener('keydown',function(e){if(lb.hidden)return;
+      if(e.key==='Escape')close();if(e.key==='ArrowRight')show(i+1);if(e.key==='ArrowLeft')show(i-1);});
   })();
 
   // Reveal on scroll, once.
