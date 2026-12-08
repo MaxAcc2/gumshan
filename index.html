@@ -221,7 +221,14 @@
     opacity:.92;filter:drop-shadow(0 2px 14px rgba(0,0,0,.8))}
   .laurels img{height:clamp(72px,9vh,110px);width:auto}
   .laurels img.lg{height:clamp(88px,11vh,135px)}
-  @media (max-width:720px){.hero-bottom{padding-bottom:18svh}.laurels{flex-wrap:nowrap;gap:.6rem}.laurels img{height:calc((100vw - 4rem)/6.1)}.laurels img.lg{height:calc((100vw - 4rem)/6.1*1.25)}}
+  @media (max-width:720px){
+    /* Phones: the 2.39 still is scaled to the full screen height, which leaves the runner low; lift it 8svh and fade the gap. */
+    .hero .bg{top:-8svh}
+    .hero::before{background:
+      linear-gradient(to bottom,rgba(11,10,8,.62) 0%,rgba(11,10,8,.3) 18%,rgba(11,10,8,0) 38%),
+      linear-gradient(to top,rgba(11,10,8,1) 0%,rgba(11,10,8,1) 8%,rgba(11,10,8,.7) 16%,rgba(11,10,8,.2) 32%,rgba(11,10,8,0) 46%),
+      radial-gradient(ellipse at 50% 55%,transparent 55%,rgba(11,10,8,.3) 100%)}
+    .hero-bottom{padding-bottom:24svh}.laurels{flex-wrap:nowrap;gap:.6rem}.laurels img{height:calc((100vw - 4rem)/6.1)}.laurels img.lg{height:calc((100vw - 4rem)/6.1*1.25)}}
   .scroll-cue{
     position:absolute;left:50%;bottom:1.25rem;transform:translateX(-50%);
     width:1px;height:38px;background:linear-gradient(var(--gold),transparent);opacity:.6;
